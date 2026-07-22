@@ -171,12 +171,21 @@ public class Main {
                     rep3 = rep3.entrySet().stream()
                             .filter(s -> s.getValue().getAvgVoto() >= 25)
 
-                            .filter(s -> {
-                               LocalDate dataDiNascita = s.getValue().getDateOfBirth();
-                               LocalDate oggi = LocalDate.now();
-                               int anni = Period.between(dataDiNascita, oggi).getYears();
-                               return anni > 26;
-                            })
+                            .filter(s -> Period.between(s.getValue().getDateOfBirth(), LocalDate.now()).getYears() > 26)
+
+                            // Stessa cosa di fare:
+//                            .filter(s -> {
+//                               LocalDate dataDiNascita = s.getValue().getDateOfBirth();
+//                               LocalDate oggi = LocalDate.now();
+//                               int anni = Period.between(dataDiNascita, oggi).getYears();
+//                               return anni > 26;
+//                            })
+
+
+                            // Oppure tutti insieme:
+//                            .filter(s -> s.getValue().getAvgVoto() >= 25 &&
+//                                    Period.between(s.getValue().getDateOfBirth(), LocalDate.now()).getYears() > 26
+//                            )
                             .sorted( (s1, s2) ->
                             {
                                 String cognome1 = s1.getValue().getCognome();
