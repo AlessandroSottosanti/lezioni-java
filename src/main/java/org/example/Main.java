@@ -1,6 +1,7 @@
 package org.example;
 
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -163,6 +164,33 @@ public class Main {
                     utils.printAll(rep2);
                     break;
 
+                    //TODO: filtrare gli studenti con avgVoto > 25 e filtrare per età > 26 e ordinati per cognome
+                case 6:
+                    HashMap<Integer, Student> rep3 = repository.getRepo();
+
+                    rep3 = rep3.entrySet().stream()
+                            .filter(s -> s.getValue().getAvgVoto() >= 25)
+
+                            .filter(s -> {
+                               LocalDate dataDiNascita = s.getValue().getDateOfBirth();
+                               LocalDate oggi = LocalDate.now();
+                               int anni = Period.between(dataDiNascita, oggi).getYears();
+                               return anni > 26;
+                            })
+                            .sorted( (s1, s2) ->
+                            {
+                                String cognome1 = s1.getValue().getCognome();
+                                String cognome2 = s2.getValue().getCognome();
+                                return cognome1.compareTo(cognome2);
+                            })
+                            .collect(Collectors.toMap(
+                                    e -> e.getKey(),
+                                    e -> e.getValue(),
+                                    (v1, v2) -> v1,
+                                    LinkedHashMap::new
+                            ));
+                    utils.printAll(rep3);
+                    break;
                 default :
                     System.out.println("Scelta non valida");
             }

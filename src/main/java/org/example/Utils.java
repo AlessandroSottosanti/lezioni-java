@@ -14,6 +14,7 @@ public class Utils {
         System.out.println("3 per ordinare per cognome");
         System.out.println("4 Ordina per anno di nascita");
         System.out.println("5 Ordina per media voto");
+        System.out.println("6 Ordina per media voto maggiore o uguale a 25, età maggiore di 26 anni e ordinati per cognome ");
         System.out.println("0 per Annullare");
 
         return Integer.parseInt(sc.nextLine());
